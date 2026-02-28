@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zorgdossier CVO HIK</title>
+
+<style>
+:root{
+  --hik-blauw:#005CA9;
+  --hik-donker:#003E73;
+  --hik-licht:#E6F0FA;
+  --grijs:#f4f6f9;
+}
+
+*{box-sizing:border-box;}
+body{
+  margin:0;
+  font-family:"Segoe UI", Arial, sans-serif;
+  background:var(--grijs);
+  color:#333;
+}
+
+/* SIDEBAR */
+.sidebar{
+  position:fixed;
+  left:0;
+  top:0;
+  width:260px;
+  height:100vh;
+  background:var(--hik-blauw);
+  color:white;
+  padding:25px 20px;
+  display:flex;
+  flex-direction:column;
+}
+
+.logo-container{
+  text-align:center;
+  margin-bottom:25px;
+}
+
+.logo-container img{
+  max-width:160px;
+  height:auto;
+}
+
+.sidebar h3{
+  text-align:center;
+  margin-bottom:20px;
+  font-weight:600;
+}
+
+.nav-btn{
+  background:white;
+  color:var(--hik-blauw);
+  border:none;
+  padding:10px;
+  margin-bottom:8px;
+  font-weight:600;
+  cursor:pointer;
+  border-radius:6px;
+  transition:0.2s;
+}
+
+.nav-btn:hover{
+  background:var(--hik-licht);
+}
+
+/* CONTENT */
+.content{
+  margin-left:260px;
+  padding:40px;
+  max-width:1200px;
+}
+
+.card{
+  background:white;
+  padding:30px;
+  border-radius:12px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.08);
+  margin-bottom:30px;
+}
+
+h2{
+  color:var(--hik-blauw);
+  margin-top:0;
+  border-bottom:2px solid var(--hik-licht);
+  padding-bottom:8px;
+}
+
+label{
+  font-weight:600;
+  display:block;
+  margin-top:15px;
+}
+
+input, textarea, select{
+  width:100%;
+  padding:10px;
+  margin-top:5px;
+  border:1px solid #ccc;
+  border-radius:6px;
+  font-size:14px;
+}
+
+textarea{
+  resize:vertical;
+}
+
+/* TABLES */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+}
+
+th{
+  background:var(--hik-licht);
+  padding:10px;
+  text-align:left;
+  font-weight:600;
+}
+
+td{
+  padding:8px;
+  border-bottom:1px solid #eee;
+}
+
+tr:last-child td{
+  border-bottom:none;
+}
+
+.add-btn{
+  margin-top:10px;
+  background:var(--hik-blauw);
+  color:white;
+  border:none;
+  padding:8px 14px;
+  border-radius:6px;
+  cursor:pointer;
+  font-weight:600;
+}
+
+.delete-btn{
+  background:#d9534f;
+  color:white;
+  border:none;
+  padding:5px 8px;
+  border-radius:4px;
+  cursor:pointer;
+}
+
+/* PDF BUTTON */
+.pdf-btn{
+  position:fixed;
+  bottom:25px;
+  right:25px;
+  background:var(--hik-donker);
+  color:white;
+  padding:14px 22px;
+  border:none;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+  box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+/* TABS */
+.tab{display:none;}
+.tab.active{display:block;}
+.tab.active{display:block;}
+
+/* PRINT */
+@media print{
+  .sidebar, .pdf-btn, .add-btn, .delete-btn{
+    display:none !important;
+  }
+  .content{
+    margin:0;
+    padding:0;
+  }
+  .card{
+    box-shadow:none;
+    page-break-after:always;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+  <div class="logo-container">
+    <img src="hik-logo.png" alt="HIK Logo">
+  </div>
+  <h3>Zorgdossier CVO HIK</h3>
+  <button class="nav-btn" onclick="openTab('voorblad')">Voorblad</button>
+  <button class="nav-btn" onclick="openTab('identificatie')">Identificatie</button>
+  <button class="nav-btn" onclick="openTab('zorgplan')">Zorgplan</button>
+  <button class="nav-btn" onclick="openTab('medicatie')">Medicatie</button>
+  <button class="nav-btn" onclick="openTab('belrai')">BelRAI</button>
+  <button class="nav-btn" onclick="openTab('evaluatie')">Evaluatie</button>
+  <button class="nav-btn" onclick="openTab('rapportage')">Rapportage</button>
+  <button class="nav-btn" onclick="openTab('handtekening')">Handtekening</button>
+</div>
+
+<div class="content">
+
+<div id="voorblad" class="tab active">
+  <div class="card">
+    <h2>Voorblad</h2>
+    <label>Naam cursist</label>
+    <input type="text">
+    <label>Stageplaats</label>
+    <input type="text">
+    <label>Datum opmaak</label>
+    <input type="date">
+  </div>
+</div>
+
+<div id="identificatie" class="tab">
+  <div class="card">
+    <h2>Identificatie Zorgvrager</h2>
+    <label>Naam zorgvrager</label>
+    <input type="text">
+    <label>Geboortedatum</label>
+    <input type="date">
+    <label>Adres</label>
+    <input type="text">
+    <label>Contactpersoon</label>
+    <input type="text">
+  </div>
+</div>
+
+<div id="zorgplan" class="tab">
+  <div class="card">
+    <h2>Zorgplan</h2>
+    <table id="zorgplanTable">
+      <tr>
+        <th>Probleem</th>
+        <th>Doel</th>
+        <th>Actie</th>
+        <th></th>
+      </tr>
+    </table>
+    <button class="add-btn" onclick="addRow('zorgplanTable',3)">+ Rij toevoegen</button>
+  </div>
+</div>
+
+<div id="medicatie" class="tab">
+  <div class="card">
+    <h2>Medicatie</h2>
+    <table id="medicatieTable">
+      <tr>
+        <th>Naam</th>
+        <th>Dosis</th>
+        <th>Tijdstip</th>
+        <th></th>
+      </tr>
+    </table>
+    <button class="add-btn" onclick="addRow('medicatieTable',3)">+ Medicatie toevoegen</button>
+  </div>
+</div>
+
+<div id="belrai" class="tab">
+  <div class="card">
+    <h2>BelRAI – CAP's</h2>
+    <table id="belraiTable">
+      <tr>
+        <th style="width:25%">CAP Domein</th>
+        <th style="width:15%">Triggered</th>
+        <th style="width:40%">Interventie / Actie</th>
+        <th style="width:20%">Koppelen aan Zorgplan</th>
+      </tr>
+    </table>
+    <button class="add-btn" onclick="addBelraiRow()">+ CAP toevoegen</button>
+  </div>
+</div>
+
+<div id="evaluatie" class="tab"> class="tab">
+  <div class="card">
+    <h2>Evaluatie</h2>
+    <textarea rows="8"></textarea>
+  </div>
+</div>
+
+<div id="rapportage" class="tab">
+  <div class="card">
+    <h2>Dagelijkse Rapportage</h2>
+    <table id="rapportageTable">
+      <tr>
+        <th>Datum</th>
+        <th>Observatie</th>
+        <th>Actie</th>
+        <th></th>
+      </tr>
+    </table>
+    <button class="add-btn" onclick="addRow('rapportageTable',3)">+ Rapport toevoegen</button>
+  </div>
+</div>
+
+<div id="handtekening" class="tab">
+  <div class="card">
+    <h2>Handtekening</h2>
+    <label>Naam zorgkundige</label>
+    <input type="text">
+    <label>Datum</label>
+    <input type="date">
+  </div>
+</div>
+
+</div>
+
+<button class="pdf-btn" onclick="generatePDF()">Opslaan als PDF</button>
+
+<script>
+
+/* =========================
+   TAB NAVIGATIE (STABIEL)
+========================= */
+function openTab(tabId){
+  const tabs = document.querySelectorAll('.tab');
+  tabs.forEach(tab => tab.classList.remove('active'));
+
+  const selected = document.getElementById(tabId);
+  if(selected){
+    selected.classList.add('active');
+  }
+}
+
+/* =========================
+   STANDAARD ACTIEVE TAB
+========================= */
+document.addEventListener('DOMContentLoaded', function(){
+  openTab('voorblad');
+});
+
+/* =========================
+   ALGEMENE RIJ TOEVOEGEN
+========================= */
+function addRow(tableId, cols){
+  const table = document.getElementById(tableId);
+  const row = table.insertRow();
+
+  for(let i=0;i<cols;i++){
+    const cell = row.insertCell();
+    cell.innerHTML = '<input type="text">';
+  }
+
+  const deleteCell = row.insertCell();
+  deleteCell.innerHTML = '<button class="delete-btn" onclick="deleteRow(this)">X</button>';
+}
+
+function deleteRow(btn){
+  const row = btn.closest('tr');
+  row.remove();
+}
+
+/* =========================
+   BELRAI MET ZORGPLAN KOPPELING
+========================= */
+function addBelraiRow(){
+  const caps = [
+    "Valrisico",
+    "Ondervoeding",
+    "Depressieve symptomen",
+    "Cognitieve achteruitgang",
+    "ADL beperking",
+    "Pijn",
+    "Decubitus risico",
+    "Sociaal isolement"
+  ];
+
+  const table = document.getElementById('belraiTable');
+  const row = table.insertRow();
+
+  // CAP keuze
+  const domein = row.insertCell();
+  let selectHTML = '<select><option value="">Selecteer CAP</option>';
+  caps.forEach(cap => {
+    selectHTML += `<option value="${cap}">${cap}</option>`;
+  });
+  selectHTML += '</select>';
+  domein.innerHTML = selectHTML;
+
+  // Trigger
+  const triggered = row.insertCell();
+  triggered.innerHTML = `
+    <select onchange="handleCapTrigger(this)">
+      <option value="">-</option>
+      <option value="Ja">Ja</option>
+      <option value="Nee">Nee</option>
+    </select>
+  `;
+
+  // Actie
+  const actie = row.insertCell();
+  actie.innerHTML = '<textarea rows="2" placeholder="Beschrijf interventie"></textarea>';
+
+  // Info
+  const info = row.insertCell();
+  info.innerHTML = '<span style="font-size:12px;color:#777;">Auto bij Ja</span>';
+}
+
+function handleCapTrigger(select){
+  const row = select.closest('tr');
+  const capNaam = row.cells[0].querySelector('select').value;
+  const actie = row.cells[2].querySelector('textarea').value;
+
+  if(select.value === "Ja" && capNaam !== ""){
+    row.style.background = "#ffe6e6";
+    addToZorgplan(capNaam, actie);
+  } else {
+    row.style.background = "";
+  }
+}
+
+function addToZorgplan(capNaam, actie){
+  const table = document.getElementById('zorgplanTable');
+  const row = table.insertRow();
+
+  row.insertCell().innerHTML = `<input type="text" value="${capNaam}">`;
+  row.insertCell().innerHTML = '<input type="text" placeholder="Doel formuleren">';
+  row.insertCell().innerHTML = `<input type="text" value="${actie}">`;
+  row.insertCell().innerHTML = '<button class="delete-btn" onclick="deleteRow(this)">X</button>';
+}
+
+/* =========================
+   PDF EXPORT (STABIEL)
+========================= */
+function generatePDF(){
+  const tabs = document.querySelectorAll('.tab');
+  const active = document.querySelector('.tab.active');
+
+  tabs.forEach(tab => tab.classList.add('active'));
+
+  setTimeout(() => {
+    window.print();
+
+    tabs.forEach(tab => tab.classList.remove('active'));
+    if(active) active.classList.add('active');
+  }, 300);
+}
+
+</script>
+
+</body>
+</html>
